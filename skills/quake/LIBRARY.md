@@ -11,7 +11,7 @@
 - `_master/` — canonical pk3 pool. Real files live here; everything else is symlinks.
 - `_mod/` — defrag mod runtime files (`zz-defrag_*.pk3`: mapscripts, shaders, media 190/191, testmaps, vm).
 - `active/CURRENT` — one-line text file naming the currently active category (e.g. `all`).
-- `all/`, `cpm/`, `vq3/`, `classics/`, `modern/`, `dfwc/`, `pads/`, `defrag-set/` — category dirs, populated with symlinks back into `_master/`.
+- `all/`, `cpm/`, `vq3/`, `classics/`, `modern/`, `dfwc/`, `pads/` — category dirs, populated with symlinks back into `_master/`.
 - `manifest.tsv` — index of every pk3 (see schema below).
 
 ## manifest.tsv schema
