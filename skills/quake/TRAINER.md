@@ -94,3 +94,4 @@ Map was kool_mini2 (start pad drops 120 into the first floor, measured with `too
 
 ### VQ3: 600 at the CJ landing (2026-10-29)
 Chiro's friends claim ~600 at the landing of a VQ3 CJ; he tops out at 550 (= the flat ceiling, not bad technique). Simple standalone sim (optimal air angle every frame, takeoff 410, 125fps, no vsnap): flat 554 (matches the trainer's 542–550) · drop 32 → 573 · 64 → 587 · **96 → 599** · 128 → 610 · 160 → 619. Horizontal speed only; |v| incl. vz at a flat landing = 618, so a 3D speedometer also reads "600" on flat. Answer: ~100 units of drop below the start pad at near-perfect aim, or a meter that counts vertical speed. Asked him for the map + which meter.
+Chiro, 2026-10-29: hit **553 on a flat landing** in VQ3 — within 1 ups of the 554 model ceiling; confirms the model and that his air aim is effectively frame-perfect.
