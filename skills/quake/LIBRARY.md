@@ -162,7 +162,16 @@ Strafe-jump trainer (browser sim) + deploy workflow + physics-fidelity decisions
 ## Online auto-download (enabled 2026-05-22)
 
 - `seta cl_allowDownload "1"` set in `autoexec.cfg`. When joining online servers that announce `sv_dlURL`, ioq3 uses libcurl (via `cl_cURLLib "libcurl.dylib"`) to fetch missing pk3s over HTTP.
-- **Stock ioq3 has NO solo auto-download.** `/map foo` for a missing map errors out; only CNQ3's `dl_source` cvar fetches solo. Engine swap to CNQ3 not yet pursued.
+- **Stock ioq3 has NO solo auto-download**, and no command that rescans pk3s short of `/game_restart`. Solo download = Quake3e (below).
+
+## Quake3e — second engine for map download (installed 2026-11-10)
+
+- Asked 2026-11-10: "id like my quake3 to auto download the maps i dont have". CNQ3 has no macOS build; Quake3e (github.com/ec-/Quake3e, `latest` release ships `quake3e-macos-aarch64.zip`) does.
+- Installed side by side, ioq3 untouched: binaries in `/Applications/Quake3e/`, launcher `/Applications/Quake3e Defrag.app` (AppleScript, same window args as the ioq3 wrapper). Same homepath `~/Library/Application Support/Quake3`, same `defrag/`, shares `q3config.cfg` + `autoexec.cfg` (backups `~/q3-defrag-library/tools/*.bak-2026-11-10`).
+- In game: `/dlmap <name>` downloads from `cl_dlURL` (curl follows the defrag.racing 302), saves `defrag/<name>.pk3`, rescans pk3s → `/map <name>` works at once. `/map` on a missing map still only says "Can't find map" — Quake3e's `cl_mapAutoDownload 1` fires on demo playback and server joins, never on a local `/map`.
+- autoexec lines (ioq3 ignores them): `seta cl_mapAutoDownload 1`, `seta cl_dlURL "https://defrag.racing/maps/download/%1"` (default points at ws.q3df.org, Cloudflare-blocked).
+- Proxymod loads natively: Quake3e looks for `cgame%saarch64.dylib` = Jelvan's filename, no symlink needed. Verified 2026-11-10 in an isolated homepath: `dlmap kool_b21` → downloaded → `map kool_b21` → `[mDd] cgame-proxy 1.4.0`.
+- Downloads are real pk3s in `defrag/` (pack members save under the member name), not in the library — `defrag-set` leaves them (WARN branch); harvest them into `_master/` as for online downloads.
 - Downloads land in `~/Library/Application Support/Quake3/defrag/` as real (non-symlink) pk3 files. `defrag-set` preserves them across category swaps via its WARN-and-leave branch (lines 47-49 of the script).
 - **Harvest pattern (manual, post-session)**: after an online run that pulled new maps, real pk3s in `defrag/` should be moved into `_master/`, replaced with symlinks, and added to `manifest.tsv` with proper categorization. Not yet automated — could be added as a `defrag-harvest` helper if it becomes routine.
 
